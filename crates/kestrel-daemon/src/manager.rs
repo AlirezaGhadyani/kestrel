@@ -574,7 +574,7 @@ impl TunnelManager {
                 let config_json = serde_json::to_string_pretty(sb_cfg)?;
                 let primary = active_profiles
                     .iter()
-                    .find(|p| p.parallel_role == ParallelRole::Primary)
+                    .find(|p| p.parallel_role == ParallelRole::PrimaryGateway)
                     .or_else(|| active_profiles.first());
                 let (split_mode, split_apps, dns_servers) = match primary {
                     Some(p) => (
@@ -582,7 +582,16 @@ impl TunnelManager {
                             kestrel_core::SplitTunnelMode::Include => "include".to_string(),
                             kestrel_core::SplitTunnelMode::Exclude => "exclude".to_string(),
                         },
-                        p.split_tunnel.apps.clone(),
+                        p.split_tunnel
+                            .apps
+                            .iter()
+                            .filter(|a| a.enabled)
+                            .map(|a| {
+                                a.bundle_id
+                                    .clone()
+                                    .unwrap_or_else(|| a.process_name.clone())
+                            })
+                            .collect(),
                         p.dns.servers.clone(),
                     ),
                     None => ("exclude".to_string(), Vec::new(), Vec::new()),

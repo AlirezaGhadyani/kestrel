@@ -1,5 +1,8 @@
 use std::path::Path;
-#[cfg(not(any(target_os = "android", target_os = "ios")))]
+#[cfg(all(
+    target_os = "windows",
+    not(any(target_os = "android", target_os = "ios"))
+))]
 use std::path::PathBuf;
 #[cfg(not(any(target_os = "android", target_os = "ios")))]
 use std::time::Duration;
@@ -9,10 +12,14 @@ use anyhow::bail;
 use anyhow::Result;
 use kestrel_core::{EngineKind, EngineUpdateInfo};
 
+#[cfg(all(
+    target_os = "windows",
+    not(any(target_os = "android", target_os = "ios"))
+))]
+use crate::platform::hidden_std_command;
 #[cfg(not(any(target_os = "android", target_os = "ios")))]
 use crate::platform::{
-    check_binary_health, hidden_std_command, invalidate_binary_health_cache, managed_engine_dir,
-    read_binary_version,
+    check_binary_health, invalidate_binary_health_cache, managed_engine_dir, read_binary_version,
 };
 
 pub fn parse_semver_tuple(raw: &str) -> Option<(u64, u64, u64)> {

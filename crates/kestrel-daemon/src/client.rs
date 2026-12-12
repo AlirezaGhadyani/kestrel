@@ -63,7 +63,7 @@ pub async fn try_send_ipc(req: &DaemonRequest) -> Result<DaemonResponse> {
         let mut reader = BufReader::new(read_half);
         let mut line = String::new();
         reader.read_line(&mut line).await?;
-        return Ok(serde_json::from_str(&line)?);
+        Ok(serde_json::from_str(&line)?)
     }
 
     #[cfg(target_os = "windows")]

@@ -52,7 +52,7 @@ class KestrelVpnPlugin: Plugin {
                         return
                     }
                     do {
-                        try manager.connection.startTunnel()
+                        try manager.connection.startVPNTunnel()
                         invoke.resolve([
                             "connected": true,
                             "message": "Started NEPacketTunnelProvider session"
@@ -71,7 +71,7 @@ class KestrelVpnPlugin: Plugin {
                 invoke.reject("Failed to stop iOS VPN tunnel: \(error.localizedDescription)")
                 return
             }
-            managers?.forEach { $0.connection.stopTunnel() }
+            managers?.forEach { $0.connection.stopVPNTunnel() }
             invoke.resolve([
                 "connected": false,
                 "message": "Stopped iOS VPN tunnel"

@@ -21,6 +21,7 @@ const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
 /// Create a `std::process::Command` that never flashes a console window on Windows.
 pub fn hidden_std_command(program: &str) -> std::process::Command {
+    #[allow(unused_mut)]
     let mut cmd = std::process::Command::new(program);
     #[cfg(target_os = "windows")]
     {
@@ -32,6 +33,7 @@ pub fn hidden_std_command(program: &str) -> std::process::Command {
 
 /// Create a `tokio::process::Command` that never flashes a console window on Windows.
 pub fn hidden_tokio_command(program: &str) -> tokio::process::Command {
+    #[allow(unused_mut)]
     let mut cmd = tokio::process::Command::new(program);
     #[cfg(target_os = "windows")]
     {
@@ -176,6 +178,10 @@ fn singbox_fallbacks() -> &'static [&'static str] {
     {
         &["/usr/bin/sing-box", "/usr/local/bin/sing-box"]
     }
+    #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "linux")))]
+    {
+        &[]
+    }
 }
 
 fn openvpn_fallbacks() -> &'static [&'static str] {
@@ -198,6 +204,10 @@ fn openvpn_fallbacks() -> &'static [&'static str] {
     #[cfg(target_os = "linux")]
     {
         &["/usr/sbin/openvpn", "/usr/bin/openvpn", "/sbin/openvpn"]
+    }
+    #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "linux")))]
+    {
+        &[]
     }
 }
 

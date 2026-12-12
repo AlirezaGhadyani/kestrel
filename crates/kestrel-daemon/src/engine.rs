@@ -866,6 +866,7 @@ fn raw_ovpn_has_directive(raw: &str, directive: &str) -> bool {
     })
 }
 
+#[cfg(any(target_os = "windows", test))]
 fn parse_openvpn_show_adapters(output: &str) -> Vec<(String, String)> {
     let mut adapters = Vec::new();
     for line in output.lines() {
