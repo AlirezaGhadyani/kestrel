@@ -1,0 +1,16 @@
+[package]
+name = "tauri-plugin-kestrel-vpn"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+links = "tauri-plugin-kestrel-vpn"
+description = "Tauri v2 mobile VPN service plugin bridging Kestrel to Android VpnService and iOS NEPacketTunnelProvider"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2.0" }
+thiserror.workspace = true
+
+[build-dependencies]
+tauri-plugin = { version = "2.0", features = ["build"] }

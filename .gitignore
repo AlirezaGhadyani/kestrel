@@ -1,0 +1,12 @@
+target/
+node_modules/
+ui/dist/
+installer/
+src-tauri/gen/
+src-tauri/resources/engines/
+src-tauri/resources/kestrel-daemon
+src-tauri/resources/kestrel-daemon.exe
+crates/tauri-plugin-kestrel-vpn/**/.tauri/
+crates/tauri-plugin-kestrel-vpn/android/libs/
+.DS_Store
+Thumbs.db

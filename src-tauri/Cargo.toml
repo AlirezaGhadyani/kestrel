@@ -1,0 +1,24 @@
+[package]
+name = "kestrel-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Cross-platform Tauri v2 desktop app for Kestrel VPN"
+
+[lib]
+name = "kestrel_desktop_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.0", features = [] }
+
+[dependencies]
+anyhow.workspace = true
+kestrel-core = { path = "../crates/kestrel-core" }
+kestrel-daemon = { path = "../crates/kestrel-daemon" }
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2.0", features = ["tray-icon"] }
+tauri-plugin-kestrel-vpn = { path = "../crates/tauri-plugin-kestrel-vpn" }
+tokio.workspace = true
+uuid.workspace = true

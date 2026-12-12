@@ -1,0 +1,11 @@
+{
+  "bundle": {
+    "resources": [
+      "resources/kestrel-daemon",
+      "resources/engines"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "10.15"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "bundle": {
+    "resources": [
+      "resources/kestrel-daemon",
+      "resources/engines"
+    ],
+    "linux": {
+      "deb": {
+        "depends": ["iproute2", "openvpn"]
+      },
+      "rpm": {
+        "depends": ["iproute", "openvpn"]
+      }
+    }
+  }
+}

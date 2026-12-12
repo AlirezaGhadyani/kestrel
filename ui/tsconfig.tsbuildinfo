@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/api/kestrel.ts","./src/components/credentialsmodal.tsx","./src/components/diagnosticsview.tsx","./src/components/importmodal.tsx","./src/components/parallelroutingview.tsx","./src/components/splittunnelview.tsx","./src/components/tunnelsview.tsx","./src/types/kestrel.ts"],"version":"5.9.3"}

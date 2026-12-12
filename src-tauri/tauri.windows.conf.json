@@ -1,0 +1,8 @@
+{
+  "bundle": {
+    "resources": [
+      "resources/kestrel-daemon.exe",
+      "resources/engines"
+    ]
+  }
+}
