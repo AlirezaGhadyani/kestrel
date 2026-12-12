@@ -204,14 +204,26 @@ jobs:
       - name: Build sing-box libbox.aar
         env:
           ANDROID_HOME: ${{ env.ANDROID_HOME }}
-          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
-          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
+          ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_HOME }}
+          NDK_HOME: ${{ env.NDK_HOME }}
         run: |
           go install -v github.com/sagernet/gomobile/cmd/gomobile@v0.1.13
           go install -v github.com/sagernet/gomobile/cmd/gobind@v0.1.13
           export PATH="$(go env GOPATH)/bin:$PATH"
           git clone --depth 1 --branch "v${SINGBOX_VERSION}" https://github.com/SagerNet/sing-box.git /tmp/sing-box
-          (cd /tmp/sing-box && go run ./cmd/internal/build_libbox -target android)
+          (
+            cd /tmp/sing-box
+            gomobile bind -v \
+              -o libbox.aar \
+              -target android \
+              -androidapi 24 \
+              -javapkg=io.nekohasekai \
+              -libname=box \
+              -trimpath -buildvcs=false \
+              -ldflags "-X github.com/sagernet/sing-box/constant.Version=${SINGBOX_VERSION} -X runtime.godebugDefault=multipathtcp=0,tlssha1=1 -checklinkname=0 -s -w -buildid=" \
+              -tags "with_gvisor,with_quic,with_wireguard,with_utls,with_clash_api,with_openvpn,badlinkname,tfogo_checklinkname0" \
+              ./experimental/libbox
+          )
           mkdir -p crates/tauri-plugin-kestrel-vpn/android/libs
           cp /tmp/sing-box/libbox.aar crates/tauri-plugin-kestrel-vpn/android/libs/libbox.aar
       - name: Build UI & initialize Tauri Android project

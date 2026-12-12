@@ -4,10 +4,13 @@ use std::sync::Arc;
 
 use anyhow::Result;
 use kestrel_core::ipc::{default_ipc_endpoint, DaemonRequest, DaemonResponse};
+#[cfg(target_os = "windows")]
 use kestrel_daemon::client::{ensure_or_create_token, read_auth_token};
 use kestrel_daemon::TunnelManager;
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
-use tracing::{error, info};
+#[cfg(target_os = "windows")]
+use tracing::error;
+use tracing::info;
 
 #[tokio::main]
 async fn main() -> Result<()> {
