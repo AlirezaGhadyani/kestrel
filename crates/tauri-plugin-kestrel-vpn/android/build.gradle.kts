@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "io.kestrel.vpn"
+    namespace = "io.kestrel.vpn.plugin"
     compileSdk = 35
 
     defaultConfig {

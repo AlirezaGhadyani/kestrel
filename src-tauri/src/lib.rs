@@ -8,7 +8,7 @@ use kestrel_core::{
     Profile, SplitTunnelConfig,
 };
 use kestrel_daemon::client::{send_or_local, try_send_ipc};
-#[cfg(not(any(target_os = "android", target_os = "ios")))]
+#[cfg(target_os = "windows")]
 use kestrel_daemon::platform::hidden_std_command;
 use kestrel_daemon::TunnelManager;
 #[cfg(desktop)]

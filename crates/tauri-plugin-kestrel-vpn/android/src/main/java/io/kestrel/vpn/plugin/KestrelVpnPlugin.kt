@@ -1,4 +1,4 @@
-package io.kestrel.vpn
+package io.kestrel.vpn.plugin
 
 import android.app.Activity
 import android.content.Intent
