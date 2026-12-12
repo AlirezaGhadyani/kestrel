@@ -7,8 +7,10 @@ use kestrel_core::{
     ActiveTunnelInfo, BinaryHealth, EngineKind, EngineUpdateInfo, InstalledAppInfo, ParallelRole,
     Profile, SplitTunnelConfig,
 };
-use kestrel_daemon::client::{send_or_local, try_send_ipc};
-#[cfg(target_os = "windows")]
+use kestrel_daemon::client::send_or_local;
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
+use kestrel_daemon::client::try_send_ipc;
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 use kestrel_daemon::platform::hidden_std_command;
 use kestrel_daemon::TunnelManager;
 #[cfg(desktop)]
@@ -58,7 +60,7 @@ async fn list_profiles(state: State<'_, AppState>) -> Result<Vec<Profile>, Strin
 
 #[tauri::command]
 async fn import_profile_raw(
-    app: AppHandle,
+    #[allow(unused_variables)] app: AppHandle,
     state: State<'_, AppState>,
     name: Option<String>,
     raw: String,
@@ -114,7 +116,7 @@ async fn update_openvpn_auth(
 
 #[tauri::command]
 async fn save_profile(
-    app: AppHandle,
+    #[allow(unused_variables)] app: AppHandle,
     state: State<'_, AppState>,
     profile: Profile,
 ) -> Result<Profile, String> {
@@ -136,7 +138,7 @@ async fn save_profile(
 
 #[tauri::command]
 async fn rename_profile(
-    app: AppHandle,
+    #[allow(unused_variables)] app: AppHandle,
     state: State<'_, AppState>,
     profile_id: Uuid,
     name: String,
@@ -153,7 +155,7 @@ async fn rename_profile(
 
 #[tauri::command]
 async fn delete_profile(
-    app: AppHandle,
+    #[allow(unused_variables)] app: AppHandle,
     state: State<'_, AppState>,
     profile_id: Uuid,
 ) -> Result<(), String> {
